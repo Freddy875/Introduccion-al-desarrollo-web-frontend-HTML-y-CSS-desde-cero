@@ -1,0 +1,281 @@
+/* ==========================================================
+   Cuaderno de campo — Galería de Dinosaurios
+   CSS Grid + Gap + Zoom de imagen al pasar el mouse (BEM)
+   ========================================================== */
+:root {
+  --escritorio: #140d07;
+  --cuero-oscuro: #33200f;
+  --cuero: #5c3a1e;
+  --cuero-claro: #74492a;
+  --hoja: #e8d2a0;
+  --hoja-media: #d9ba7f;
+  --borde-quemado: #ae8345;
+  --tinta: #1b1712;
+  --tinta-suave: #3a2e20;
+  --dorado: #c9a24a;
+  --dorado-oscuro: #8a6a22;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--escritorio);
+}
+
+.escritorio {
+  margin: 0;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--escritorio);
+  color: var(--tinta);
+  font: clamp(16px, 1.2vw, 19px)/1.5 'Patrick Hand', 'Segoe Print', cursive;
+  overflow-x: clip;
+}
+
+/* ---------- Bloque: CUADERNO (pantalla completa) ---------- */
+.cuaderno {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: clamp(14px, 2.5vw, 38px);
+  background: radial-gradient(ellipse at 30% 20%, #6b4224 0%, #4e2f17 45%, var(--cuero-oscuro) 100%);
+  box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+}
+
+.cuaderno__costura {
+  position: absolute;
+  inset: clamp(6px, 1vw, 14px);
+  border: 3px dashed var(--dorado);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+/* ---------- Bloque: CORREA (siempre centrada al borde derecho) ---------- */
+.correa {
+  position: fixed;
+  right: -8px;
+  top: 50%;
+  width: clamp(60px, 7vw, 110px);
+  height: 44px;
+  transform: translateY(-50%);
+  border-radius: 10px 0 0 10px;
+  background: linear-gradient(180deg, var(--cuero-claro) 0%, #563419 55%, #3b2210 100%);
+  box-shadow: -4px 8px 14px rgba(0, 0, 0, 0.6);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.correa__puntada,
+.correa__remache,
+.correa__hebilla,
+.correa__lengueta,
+.correa__pasador {
+  position: absolute;
+  display: block;
+}
+
+.correa__puntada {
+  left: 10px;
+  right: 0;
+  top: 6px;
+  bottom: 6px;
+  border: 2px dashed var(--dorado);
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+}
+
+.correa__remache {
+  left: 6px;
+  top: 17px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1e120a;
+}
+
+.correa__hebilla {
+  left: 26px;
+  top: -12px;
+  width: 42px;
+  height: 68px;
+  border: 6px solid var(--dorado);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 2px var(--dorado-oscuro), 0 4px 8px rgba(0, 0, 0, 0.6);
+}
+
+.correa__lengueta {
+  left: 12px;
+  top: 18px;
+  width: 50px;
+  height: 8px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #f3d886 0%, var(--dorado) 50%, var(--dorado-oscuro) 100%);
+}
+
+.correa__pasador {
+  left: 88px;
+  top: -5px;
+  width: 14px;
+  height: 54px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #3b2210, #5e3a1d 50%, #3b2210);
+}
+
+/* ---------- Bloque: HOJA ---------- */
+.hoja {
+  flex: 1;
+  padding: clamp(24px, 4vw, 52px) clamp(72px, 9vw, 120px) clamp(40px, 5vw, 72px) clamp(24px, 4vw, 60px);
+  background: radial-gradient(ellipse at 50% 35%, var(--hoja) 0%, var(--hoja-media) 70%, var(--borde-quemado) 100%);
+  border-radius: 18px;
+  box-shadow: inset 0 0 80px rgba(90, 50, 15, 0.5), 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Bloque: ENCABEZADO ---------- */
+.encabezado {
+  text-align: center;
+  margin-bottom: 32px;
+  padding-bottom: 18px;
+  border-bottom: 2px dashed rgba(27, 23, 18, 0.35);
+}
+
+.encabezado__etiqueta {
+  margin: 0;
+  font-size: 0.9em;
+  color: var(--tinta-suave);
+  letter-spacing: 0.04em;
+}
+
+.encabezado__titulo {
+  margin: 6px 0;
+  font-family: Kalam, 'Segoe Print', cursive;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.15;
+}
+
+.encabezado__subtitulo {
+  margin: 0;
+  color: var(--tinta-suave);
+}
+
+/* ---------- Bloque: DINOS-GRID (CSS Grid + Gap) ---------- */
+.dinos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* ---------- Bloque: DINO-CARD (redondeada + centro blanco) ---------- */
+.dino-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 2px solid rgba(27, 23, 18, 0.5);
+  border-radius: 26px;
+  box-shadow: 0 8px 18px rgba(70, 40, 12, 0.22);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1;
+}
+
+.dino-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 32px rgba(40, 20, 6, 0.35);
+  z-index: 15;
+}
+
+/* Marco donde vive la imagen pequeña que se agranda */
+.dino-card__marco {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 150px;
+  margin-bottom: 14px;
+  overflow: visible;
+}
+
+.dino-card__img {
+  width: 65%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 3px solid #f7eed6;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.32);
+  transition: transform 0.38s ease, box-shadow 0.38s ease;
+  cursor: zoom-in;
+}
+
+/* Al acercar el mouse, la imagen se hace grande */
+.dino-card__img:hover,
+.dino-card:hover .dino-card__img {
+  transform: scale(1.65);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+}
+
+.dino-card__badge {
+  align-self: flex-start;
+  padding: 2px 12px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  font-size: 0.72em;
+  letter-spacing: 0.05em;
+  color: #fffaf0;
+}
+
+.dino-card__title {
+  margin: 0 0 6px;
+  font-family: Kalam, 'Segoe Print', cursive;
+  font-size: 1.35em;
+  color: var(--tinta);
+}
+
+.dino-card__description {
+  margin: 0;
+  font-size: 0.94em;
+  color: var(--tinta-suave);
+}
+
+/* Colores de cada card (centro blanco + borde con color) */
+.dino-card--azul     { background: radial-gradient(ellipse at center, #ffffff 15%, #9ec4e0 100%); }
+.dino-card--roja     { background: radial-gradient(ellipse at center, #ffffff 15%, #df9485 100%); }
+.dino-card--ambar    { background: radial-gradient(ellipse at center, #ffffff 15%, #ebd082 100%); }
+.dino-card--verde    { background: radial-gradient(ellipse at center, #ffffff 15%, #9cc489 100%); }
+.dino-card--turquesa { background: radial-gradient(ellipse at center, #ffffff 15%, #84c5bd 100%); }
+.dino-card--carmesi  { background: radial-gradient(ellipse at center, #ffffff 15%, #d9827e 100%); }
+.dino-card--naranja  { background: radial-gradient(ellipse at center, #ffffff 15%, #e8b07e 100%); }
+.dino-card--lavanda  { background: radial-gradient(ellipse at center, #ffffff 15%, #bfa4d9 100%); }
+
+/* Colores de los badges */
+.dino-card__badge--azul     { background: #2c5f85; }
+.dino-card__badge--roja     { background: #9e2a22; }
+.dino-card__badge--ambar    { background: #9c6e12; }
+.dino-card__badge--verde    { background: #2f5c2d; }
+.dino-card__badge--turquesa { background: #1f6b64; }
+.dino-card__badge--carmesi  { background: #8c1d18; }
+.dino-card__badge--naranja  { background: #a85019; }
+.dino-card__badge--lavanda  { background: #5a3a7a; }
+
+/* ---------- Breakpoints Responsivos ---------- */
+@media (max-width: 640px) {
+  .cuaderno { padding: 10px; }
+  .cuaderno__costura { inset: 5px; border-width: 2px; }
+  .hoja { padding: 24px 56px 36px 18px; }
+  .dinos-grid { gap: 20px; }
+
+  .dino-card__img:hover,
+  .dino-card:hover .dino-card__img {
+    transform: scale(1.25);
+  }
+
+  .correa { right: -10px; width: 54px; height: 34px; }
+  .correa__hebilla { left: 10px; top: -8px; width: 28px; height: 50px; border-width: 5px; }
+  .correa__lengueta { left: 4px; top: 13px; width: 32px; height: 7px; }
+  .correa__remache, .correa__pasador { display: none; }
+}

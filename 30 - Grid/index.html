@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enciclopedia de Dinosaurios — Grid & Gap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="escritorio">
+
+  <main class="cuaderno">
+    <div class="cuaderno__costura" aria-hidden="true"></div>
+
+    <article class="hoja">
+      <header class="encabezado" id="inicio">
+        <p class="encabezado__etiqueta">Práctica CSS Grid & Gap · Metodología BEM</p>
+        <h1 class="encabezado__titulo">Galería de Dinosaurios</h1>
+        <p class="encabezado__subtitulo">Pasa el cursor sobre cada imagen para verla más grande.</p>
+      </header>
+
+      <!-- ===================== GRID DE DINOSAURIOS ===================== -->
+      <section class="dinos-grid" aria-label="Galería de dinosaurios">
+
+        <article class="dino-card dino-card--azul">
+          <div class="dino-card__marco">
+            <img class="dino-card__img" src="img/Braquiosaurio.jpeg" alt="Braquiosaurio azul con franjas rojas caminando en un bosque de secuoyas">
+          </div>
+          <span class="dino-card__badge dino-card__badge--azul">HERBÍVORO</span>
+          <h2 class="dino-card__title">Braquiosaurio</h2>
+          <p class="dino-card__description">Saurópodo gigante de cuello largo que alcanzaba las copas más altas de los árboles durante el Jurásico tardío.</p>
+        </article>
+
+        <article class="dino-card dino-card--roja">
+          <div class="dino-card__marco">
+            <img class="dino-card__img" src="img/Carnotauro.jpeg" alt="Carnotauro rojo y negro con cuernos en una llanura prehistórica">
+          </div>
+          <span class="dino-card__badge dino-card__badge--roja">CARNÍVORO</span>
+          <h2 class="dino-card__title">Carnotauro</h2>
+          <p class="dino-card__description">Depredador veloz del Cretácico tardío, famoso por sus dos cuernos sobre los ojos y sus diminutos brazos.</p>
+        </article>
+
+        <article class="dino-card dino-card--ambar">
+          <div class="dino-card__marco">
+            <img class="dino-card__img" src="img/Diplodocus.jpeg" alt="Diplodocus amarillo con rayas azules cruzando un río en el bosque">
+          </div>
+          <span class="dino-card__badge dino-card__badge--ambar">HERBÍVORO</span>
+          <h2 class="dino-card__title">Diplodocus</h2>
+          <p class="dino-card__description">Uno de los dinosaurios más largos conocidos, equipado con una cola en forma de látigo para defenderse.</p>
+        </article>
+
+        <article class="dino-card dino-card--verde">
+          <div class="dino-card__marco">
+            <img class="dino-card__img" src="img/Iguanodon.jpeg" alt="Iguanodon verde con manchas amarillas junto a un río">
+          </div>
+          <span class="dino-card__badge dino-card__badge--verde">HERBÍVORO</span>
+          <h2 class="dino-card__title">Iguanodon</h2>
+          <p class="dino-card__description">Dinosaurio robusto que podía caminar en dos o cuatro patas y tenía un pulgar con púa como defensa.</p>
+        </article>
+
+        <article class="dino-card dino-card--turquesa">
+          <div class="dino-card__marco">
+            <img class="dino-card__img" src="img/Spinosaurio.jpeg" alt="Spinosaurio verde y amarillo nadando bajo el agua">
+          </div>
+          <span class="dino-card__badge dino-card__badge--turquesa">SEMIACUÁTICO</span>
+          <h2 class="dino-card__title">Spinosaurio</h2>
+          <p class="dino-card__description">El mayor depredador terrestre-acuático, reconocible por su enorme vela dorsal y su hocico de cocodrilo.</p>
+        </article>
+
+        <article class="dino-card dino-card--carmesi">
+          <div class="dino-card__marco">
+            <img class="dino-card__img" src="img/T-Rex.jpeg" alt="Tiranosaurio Rex rojo con franjas amarillas rugiendo en el bosque">
+          </div>
+          <span class="dino-card__badge dino-card__badge--carmesi">CARNÍVORO</span>
+          <h2 class="dino-card__title">T-Rex</h2>
+          <p class="dino-card__description">El depredador más icónico del Cretácico, dueño de una de las mordidas más poderosas de la historia.</p>
+        </article>
+
+        <article class="dino-card dino-card--naranja">
+          <div class="dino-card__marco">
+            <img class="dino-card__img" src="img/Triceratops.jpeg" alt="Dos Triceratops, uno naranja y otro amarillo, chocando sus cuernos">
+          </div>
+          <span class="dino-card__badge dino-card__badge--naranja">HERBÍVORO</span>
+          <h2 class="dino-card__title">Triceratops</h2>
+          <p class="dino-card__description">Famoso por sus tres cuernos y su gran gola ósea, que usaba para protegerse y en combates territoriales.</p>
+        </article>
+
+        <article class="dino-card dino-card--lavanda">
+          <div class="dino-card__marco">
+            <img class="dino-card__img" src="img/Velociraptor.jpeg" alt="Velociraptor emplumado de colores rojo, azul y amarillo en el bosque">
+          </div>
+          <span class="dino-card__badge dino-card__badge--lavanda">CARNÍVORO</span>
+          <h2 class="dino-card__title">Velociraptor</h2>
+          <p class="dino-card__description">Cazador ágil y emplumado con una garra en forma de hoz en cada pata trasera.</p>
+        </article>
+
+      </section>
+    </article>
+
+    <!-- Correa de cuero con hebilla dorada -->
+    <div class="correa" aria-hidden="true">
+      <i class="correa__puntada"></i>
+      <i class="correa__remache"></i>
+      <i class="correa__hebilla"></i>
+      <i class="correa__lengueta"></i>
+      <i class="correa__pasador"></i>
+    </div>
+  </main>
+
+</body>
+</html>
