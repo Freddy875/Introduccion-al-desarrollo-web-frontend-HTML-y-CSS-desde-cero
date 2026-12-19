@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koko: la gorila que hizo preguntas incómodas a la ciencia — Cuaderno de Campo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="escritorio">
+
+  <main class="cuaderno">
+    <!-- Textura del cuero -->
+    <svg class="cuaderno__textura cuaderno__textura--cuero" aria-hidden="true" preserveAspectRatio="none">
+      <filter id="cuero">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7"></feTurbulence>
+        <feColorMatrix values="0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0 0.07  0 0 0 0.9 0"></feColorMatrix>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#cuero)"></rect>
+    </svg>
+    <svg class="cuaderno__textura cuaderno__textura--arrugas" aria-hidden="true" preserveAspectRatio="none">
+      <filter id="arrugascuero">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" seed="3"></feTurbulence>
+        <feDiffuseLighting lighting-color="#ffffff" surfaceScale="3">
+          <feDistantLight azimuth="45" elevation="55"></feDistantLight>
+        </feDiffuseLighting>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#arrugascuero)"></rect>
+    </svg>
+    <div class="cuaderno__costura" aria-hidden="true"></div>
+
+    <div class="marco">
+      <div class="marco__fibra" aria-hidden="true"></div>
+
+      <article class="hoja">
+        <!-- Arrugas y grano del papel -->
+        <svg class="hoja__textura hoja__textura--arrugas" aria-hidden="true" preserveAspectRatio="none">
+          <filter id="arrugas">
+            <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="5" seed="11"></feTurbulence>
+            <feDiffuseLighting lighting-color="#fff6e0" surfaceScale="2.5">
+              <feDistantLight azimuth="135" elevation="58"></feDistantLight>
+            </feDiffuseLighting>
+          </filter>
+          <rect width="100%" height="100%" filter="url(#arrugas)"></rect>
+        </svg>
+        <svg class="hoja__textura hoja__textura--grano" aria-hidden="true" preserveAspectRatio="none">
+          <filter id="grano">
+            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="5"></feTurbulence>
+            <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.15  0 0 0 0.8 0"></feColorMatrix>
+          </filter>
+          <rect width="100%" height="100%" filter="url(#grano)"></rect>
+        </svg>
+        <div class="hoja__cafe" aria-hidden="true"></div>
+
+        <!-- ===================== Portada ===================== -->
+        <header class="hoja__etiqueta" id="inicio">
+          <span>Hoja n.º 3 · Koko: la gorila que «hablaba» con las manos</span>
+          <span>1971 – 2018 · Montañas de Santa Cruz</span>
+        </header>
+
+        <h1 class="hoja__titulo">Koko: la gorila que hizo preguntas incómodas a la ciencia</h1>
+        <svg class="hoja__subrayado" viewBox="0 0 380 16" aria-hidden="true">
+          <path d="M2 10 C 60 4, 120 15, 190 8 S 320 4, 378 11" fill="none" stroke="#1b1712" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+
+        <div class="portada">
+          <figure class="foto">
+            <img class="foto__img" src="img/Koko.jpeg" alt="Koko, gorila de llanura occidental, haciendo un gesto con ambas manos">
+            <figcaption class="foto__caption">Fig. 1 — Hanabiko («Koko»), gorila de llanura occidental</figcaption>
+          </figure>
+          <div class="portada__intro">
+            <p class="hoja__texto">
+              <strong>Koko</strong>, de nombre <em>Hanabiko</em>, fue una gorila de llanura occidental nacida el 4 de julio de 1971 en el zoológico de San Francisco. Murió el 19 de junio de 2018.
+            </p>
+            <p class="hoja__texto">
+              Vivió gran parte de su vida en las montañas de Santa Cruz, en la <strong>Fundación Gorilla</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- ===================== Índice ===================== -->
+        <h2 class="hoja__subtitulo">Capítulos</h2>
+        <nav class="fichas" aria-label="Capítulos">
+          <a class="ficha ficha--pin-rojo" href="#cap-1"><b class="ficha__etiqueta">Capítulo 1</b><span class="ficha__titulo">El proyecto</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-2"><b class="ficha__etiqueta">Capítulo 2</b><span class="ficha__titulo">Cifras del aprendizaje</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-3"><b class="ficha__etiqueta">Capítulo 3</b><span class="ficha__titulo">Palabras inventadas y el gatito</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-4"><b class="ficha__etiqueta">Capítulo 4</b><span class="ficha__titulo">Mito o realidad: las críticas</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-5"><b class="ficha__etiqueta">Capítulo 5</b><span class="ficha__titulo">Koko en contexto</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-6"><b class="ficha__etiqueta">Capítulo 6</b><span class="ficha__titulo">Legado</span></a>
+        </nav>
+
+        <!-- ===================== Capítulo 1 ===================== -->
+        <section class="capitulo capitulo--selva" id="cap-1">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">1</span>El proyecto</h2>
+          <p class="capitulo__texto">
+            La psicóloga <strong>Francine «Penny» Patterson</strong> trabajaba en un proyecto lingüístico de la Universidad de Stanford. Quería enseñarle lengua de signos a un primate para poder comunicarse con él.
+          </p>
+          <p class="capitulo__texto">
+            En 1972 empezó a enseñarle a Koko la <strong>Lengua de Signos Americana (ASL)</strong>, mientras preparaba su tesis doctoral sobre las capacidades lingüísticas de los gorilas.
+          </p>
+        </section>
+
+        <!-- ===================== Capítulo 2 ===================== -->
+        <section class="capitulo capitulo--ambar" id="cap-2">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">2</span>Cifras del aprendizaje</h2>
+          <ul class="capitulo__lista">
+            <li class="capitulo__item">Según Patterson, Koko tenía un vocabulario activo de más de <strong>1.000 signos</strong>.</li>
+            <li class="capitulo__item">Podía comprender hasta <strong>2.000 palabras habladas</strong> en inglés.</li>
+            <li class="capitulo__item">Patterson también la exponía al inglés hablado, mientras le enseñaba ASL.</li>
+          </ul>
+        </section>
+
+        <!-- ===================== Capítulo 3 ===================== -->
+        <section class="capitulo capitulo--cielo" id="cap-3">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">3</span>Palabras inventadas y el gatito</h2>
+          <div class="cards">
+            <div class="card card--pin-rojo">
+              <span class="card__badge card__badge--azul">CREATIVIDAD</span>
+              <h3 class="card__title">Combinaciones</h3>
+              <p class="card__description">Patterson notó que Koko no solo repetía signos, sino que los combinaba.</p>
+            </div>
+            <div class="card card--pin-rojo">
+              <span class="card__badge card__badge--dorado">1983</span>
+              <h3 class="card__title">El gatito</h3>
+              <p class="card__description">En 1983 pidió un gatito a sus maestros.</p>
+            </div>
+            <div class="card card--pin-rojo">
+              <span class="card__badge card__badge--verde">VISITAS</span>
+              <h3 class="card__title">Celebridades</h3>
+              <p class="card__description">Recibió visitas de Robin Williams y de Peter Gabriel, entre otros.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Capítulo 4 ===================== -->
+        <section class="capitulo capitulo--terracota" id="cap-4">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">4</span>Mito o realidad: las críticas</h2>
+          <p class="capitulo__texto">
+            El consenso científico es que Koko <strong>no demostró la sintaxis ni la gramática</strong> necesarias para un lenguaje verdadero.
+          </p>
+          <div class="card card--pin-rojo">
+            <span class="card__badge card__badge--rojo">LOS TRES REPAROS MÁS CITADOS</span>
+            <ul class="capitulo__lista">
+              <li class="capitulo__item">El significado de sus signos estaba exagerado.</li>
+              <li class="capitulo__item">Había demasiadas variables en la interpretación y traducción.</li>
+              <li class="capitulo__item">Faltaban datos de investigación verificables.</li>
+            </ul>
+          </div>
+          <p class="capitulo__texto">
+            Patterson solo publicó unos pocos estudios revisados por pares a finales de los años setenta. Algunos críticos sostuvieron que las señales no eran espontáneas, sino provocadas por la propia Patterson.
+          </p>
+          <p class="capitulo__texto">
+            <strong>Un antecedente:</strong> Herbert Terrace estudió al chimpancé <em>Nim Chimpsky</em> y concluyó que no usaba lenguaje de verdad, sino que copiaba a sus cuidadores.
+          </p>
+        </section>
+
+        <!-- ===================== Capítulo 5 ===================== -->
+        <section class="capitulo capitulo--lavanda" id="cap-5">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">5</span>Koko en contexto</h2>
+          <p class="capitulo__texto">
+            Koko fue el segundo simio en dominar la lengua de signos, tras el chimpancé <strong>Washoe</strong> en los años sesenta. El debate continúa desde el primer experimento.
+          </p>
+        </section>
+
+        <!-- ===================== Capítulo 6 ===================== -->
+        <section class="capitulo capitulo--oliva" id="cap-6">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">6</span>Legado</h2>
+          <p class="capitulo__texto">
+            Aunque la ciencia cuestiona el alcance de su «lenguaje», Koko ayudó a cambiar la imagen pública de los gorilas, a los que mostró <strong>inteligentes y empáticos</strong>. Su historia sigue siendo un caso de estudio sobre la comunicación entre especies.
+          </p>
+        </section>
+
+        <!-- ===================== Conclusión ===================== -->
+        <footer class="conclusion">
+          <span class="card__badge card__badge--rojo">CIERRE DEL EXPEDIENTE</span>
+          <h2 class="conclusion__titulo">🏁 Conclusión</h2>
+          <p class="conclusion__texto">
+            Koko no era una gorila que hablara con gramática, pero sí un animal que se comunicó con humanos de forma extraordinaria. Su historia enseña a separar el cariño por un animal de la evidencia científica, y a usar ambas cosas con respeto.
+          </p>
+          <p class="conclusion__regla">
+            <strong>Veredicto:</strong> fue un gran personaje, aunque no una lingüista.
+          </p>
+        </footer>
+
+        <div class="botones">
+          <a class="boton" href="#inicio">
+            <svg class="boton__icono" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M3 14 L9 8 L15 14 M3 9 L9 3 L15 9"></path>
+            </svg>
+            Volver al inicio
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Correa de cuero con hebilla dorada -->
+    <div class="correa" aria-hidden="true">
+      <i class="correa__puntada"></i>
+      <i class="correa__remache"></i>
+      <i class="correa__hebilla"></i>
+      <i class="correa__lengueta"></i>
+      <i class="correa__pasador"></i>
+    </div>
+  </main>
+
+</body>
+</html>
