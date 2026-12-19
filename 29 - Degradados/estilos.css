@@ -1,5 +1,5 @@
 /* ==========================================================
-   Cuaderno de campo — Koko (BEM · Degradados en capítulos)
+   Cuaderno de campo — Koko (BEM · Centro blanco + borde de color)
    ========================================================== */
 :root {
   --escritorio: #140d07;
@@ -288,7 +288,8 @@ html {
   position: relative;
   margin: 0;
   padding: 10px 10px 14px;
-  background: #f3ead2;
+  background: radial-gradient(ellipse at center, #ffffff 0%, #e7d8b5 100%);
+  border-radius: 12px 4px 12px 4px;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
   transform: rotate(-2deg);
   transition: transform 0.4s ease, box-shadow 0.4s ease;
@@ -300,6 +301,7 @@ html {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center 22%;
+  border-radius: 6px;
   filter: sepia(0.4) contrast(1.04);
   transition: filter 0.6s ease;
 }
@@ -335,7 +337,7 @@ html {
 .foto:hover::before { transform: rotate(-16deg) translateY(-6px); }
 .foto:hover::after { transform: rotate(15deg) translateY(-6px); }
 
-/* ---------- Índice (Fichas con pin rojo) ---------- */
+/* ---------- Índice (Fichas con centro blanco y borde de color) ---------- */
 .fichas {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
@@ -347,15 +349,23 @@ html {
   position: relative;
   display: block;
   padding: 16px;
-  background: linear-gradient(135deg, #f7edd0 0%, #ead8a6 100%);
+  border-radius: 16px 6px 16px 6px;
+  border: 1.5px solid rgba(27, 23, 18, 0.4);
   color: var(--tinta);
   text-decoration: none;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
   transform: rotate(-1deg);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .ficha:nth-child(even) { transform: rotate(1.2deg); }
+
+.ficha:nth-child(1) { background: radial-gradient(ellipse at center, #ffffff 20%, #8fb178 100%); }
+.ficha:nth-child(2) { background: radial-gradient(ellipse at center, #ffffff 20%, #d4a13c 100%); }
+.ficha:nth-child(3) { background: radial-gradient(ellipse at center, #ffffff 20%, #6b9dc2 100%); }
+.ficha:nth-child(4) { background: radial-gradient(ellipse at center, #ffffff 20%, #c9735d 100%); }
+.ficha:nth-child(5) { background: radial-gradient(ellipse at center, #ffffff 20%, #9b7bb8 100%); }
+.ficha:nth-child(6) { background: radial-gradient(ellipse at center, #ffffff 20%, #9ea358 100%); }
 
 .ficha__etiqueta {
   display: block;
@@ -390,46 +400,45 @@ html {
   box-shadow: 0 14px 22px rgba(0, 0, 0, 0.32);
 }
 
-/* ---------- Bloque: CAPITULO (Cajas con degradados de colores) ---------- */
+/* ---------- Bloque: CAPITULO (Centro blanco + bordes de color) ---------- */
 .capitulo {
   scroll-margin-top: 20px;
   margin-top: 24px;
   padding: clamp(16px, 2.4vw, 26px);
-  border: 2px solid rgba(27, 23, 18, 0.45);
-  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-  box-shadow: 0 5px 12px rgba(70, 40, 12, 0.18);
+  border: 2px solid rgba(27, 23, 18, 0.5);
+  border-radius: 28px;
+  box-shadow: 0 6px 14px rgba(70, 40, 12, 0.22);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .capitulo:hover {
   transform: translateY(-4px);
   border-color: var(--tinta);
-  box-shadow: 0 12px 24px rgba(70, 40, 12, 0.28);
+  box-shadow: 0 12px 24px rgba(70, 40, 12, 0.32);
 }
 
-/* Degradados únicos por capítulo */
 .capitulo--selva {
-  background: linear-gradient(135deg, rgba(226, 239, 212, 0.9) 0%, rgba(196, 219, 178, 0.88) 100%);
+  background: radial-gradient(ellipse at center, #ffffff 15%, #b8d6a3 60%, #5c8a47 100%);
 }
 
 .capitulo--ambar {
-  background: linear-gradient(135deg, rgba(252, 236, 186, 0.92) 0%, rgba(242, 206, 134, 0.88) 100%);
+  background: radial-gradient(ellipse at center, #ffffff 15%, #f3d285 60%, #c98a22 100%);
 }
 
 .capitulo--cielo {
-  background: linear-gradient(135deg, rgba(219, 236, 245, 0.9) 0%, rgba(188, 214, 232, 0.88) 100%);
+  background: radial-gradient(ellipse at center, #ffffff 15%, #a8cbe3 60%, #467ba3 100%);
 }
 
 .capitulo--terracota {
-  background: linear-gradient(135deg, rgba(247, 220, 212, 0.92) 0%, rgba(235, 187, 173, 0.88) 100%);
+  background: radial-gradient(ellipse at center, #ffffff 15%, #e8afa0 60%, #b3523b 100%);
 }
 
 .capitulo--lavanda {
-  background: linear-gradient(135deg, rgba(236, 224, 242, 0.9) 0%, rgba(212, 193, 224, 0.88) 100%);
+  background: radial-gradient(ellipse at center, #ffffff 15%, #cbb3e0 60%, #734f94 100%);
 }
 
 .capitulo--oliva {
-  background: linear-gradient(135deg, rgba(238, 236, 202, 0.92) 0%, rgba(211, 212, 165, 0.88) 100%);
+  background: radial-gradient(ellipse at center, #ffffff 15%, #cdd096 60%, #7a7d33 100%);
 }
 
 .capitulo__titulo {
@@ -451,9 +460,9 @@ html {
   width: 40px;
   height: 40px;
   border: 2px solid var(--tinta);
-  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  border-radius: 50%;
   font-size: 20px;
-  background: rgba(255, 255, 255, 0.4);
+  background: radial-gradient(circle at 30% 30%, #ffffff, rgba(232, 210, 160, 0.5));
   transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 
@@ -484,14 +493,30 @@ html {
   position: relative;
   margin-top: 14px;
   padding: 18px 20px;
-  background: linear-gradient(145deg, rgba(255, 252, 242, 0.85) 0%, rgba(245, 234, 206, 0.85) 100%);
+  background: radial-gradient(ellipse at center, #ffffff 15%, #e2a596 100%);
   border: 2px solid rgba(27, 23, 18, 0.55);
-  border-radius: 12px;
+  border-radius: 18px 6px 18px 6px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .cards .card { margin-top: 0; }
+
+.cards .card:nth-child(1) {
+  background: radial-gradient(ellipse at center, #ffffff 18%, #7fb2d4 100%);
+}
+
+.cards .card:nth-child(2) {
+  background: radial-gradient(ellipse at center, #ffffff 18%, #e0b458 100%);
+}
+
+.cards .card:nth-child(3) {
+  background: radial-gradient(ellipse at center, #ffffff 18%, #8ab874 100%);
+}
+
+.capitulo--terracota .card {
+  background: radial-gradient(ellipse at center, #ffffff 18%, #d68572 100%);
+}
 
 .card:hover {
   transform: translateY(-5px);
@@ -537,16 +562,16 @@ html {
   color: var(--tinta-suave);
 }
 
-/* ---------- Bloque: CONCLUSION (con degradado y :hover) ---------- */
+/* ---------- Bloque: CONCLUSION (centro blanco + borde dorado) ---------- */
 .conclusion {
   position: relative;
   margin-top: 32px;
   padding: clamp(18px, 2.5vw, 28px);
-  background: linear-gradient(135deg, #f8ecc7 0%, #edd193 100%);
+  background: radial-gradient(ellipse at center, #ffffff 15%, #e8c775 65%, #b88a28 100%);
   border: 2px solid var(--dorado-oscuro);
   outline: 2px dashed var(--rojo-pin);
   outline-offset: -8px;
-  border-radius: 10px;
+  border-radius: 24px;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
@@ -588,9 +613,9 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: transparent;
+  background: radial-gradient(ellipse at center, #ffffff, #d9ba7f);
   border: 2px solid var(--tinta);
-  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  border-radius: 14px 4px 14px 4px;
   font: 1em/1.2 'Patrick Hand', cursive;
   color: var(--tinta);
   text-decoration: none;
