@@ -1,0 +1,470 @@
+/* ==========================================================================
+   PRÁCTICA: GRID AVANZADO
+   Objetivo: organizar "Cinco bocados con historia" con CSS Grid:
+   - grid-template-areas: zonas con nombre para cabecera, sidebar,
+     contenido y pie (footer)
+   - grid-column: span 2 para que el chocolate ocupe dos columnas
+   - líneas del grid (grid-column: 1 / -1) para que la cronología y la
+     conclusión vayan de la primera a la última línea
+   - un grid dentro de otro (grid anidado) para las tarjetas
+   Mobile-first: en celular todo va en una columna.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   VARIABLES DE COLOR Y TAMAÑO
+   Se guardan en :root para reutilizarlas con var(--nombre) en todo el archivo.
+   -------------------------------------------------------------------------- */
+:root {
+    --tinta: #1e140c;          /* negro café, como tinta vieja */
+    --tinta-roja: #8a2f17;     /* tinta roja para títulos pequeños */
+    --papel: #dcbc7c;          /* fondo de la hoja */
+    --papel-claro: #f1e2b6;    /* papel de las cajas */
+    --cuero: #3d2413;          /* marco de cuero */
+    --dorado: #d9a636;         /* hebilla */
+    --grosor-marco: 12px;      /* ancho del marco de cuero (celular) */
+}
+
+
+/* --------------------------------------------------------------------------
+   REINICIO BÁSICO
+   Quita márgenes del navegador y hace que el padding no agrande las cajas.
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --------------------------------------------------------------------------
+   HOJA ARRUGADA (fondo de toda la página)
+   El fondo combina varias capas separadas por comas:
+   - manchas redondas (radial-gradient) que simulan humedad y café
+   - una textura de arrugas hecha con un SVG dentro del CSS (filtro de ruido)
+   background-blend-mode: multiply mezcla las capas como tinta sobre papel.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Patrick Hand", cursive;
+    font-size: 1.1rem;               /* rem: relativo al tamaño de letra del navegador */
+    line-height: 1.55;
+    color: var(--tinta);
+    background-color: var(--papel);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(120, 70, 20, 0.22) 0 50px, transparent 100px),
+        radial-gradient(circle at 90% 55%, rgba(120, 70, 20, 0.18) 0 40px, transparent 90px),
+        radial-gradient(circle at 25% 85%, rgba(90, 50, 10, 0.16) 0 60px, transparent 120px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff1cc' surfaceScale='4'%3E%3CfeDistantLight azimuth='40' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 100% 1400px, 100% 1600px, 100% 1800px, 600px 600px;
+    background-blend-mode: multiply;
+
+    /* Espacio interior (versión celular): a la derecha más espacio por la hebilla */
+    padding: 32px 58px 40px 26px;
+}
+
+
+/* --------------------------------------------------------------------------
+   MARCO DE CUERO
+   position: fixed lo deja pegado a la ventana aunque hagas scroll.
+   inset: 0 equivale a top, right, bottom y left en 0 (ocupa toda la ventana).
+   pointer-events: none deja hacer clic "a través" del marco.
+   -------------------------------------------------------------------------- */
+.marco {
+    position: fixed;
+    inset: 0;
+    border: var(--grosor-marco) solid var(--cuero);
+    box-shadow: inset 0 0 50px 10px rgba(90, 45, 10, 0.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Costura punteada dibujada sobre el cuero con un pseudo-elemento */
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px dashed rgba(214, 165, 85, 0.75);
+    border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   HEBILLA (siempre visible a la mitad del borde derecho)
+   Es un solo dibujo SVG (correa, costura, agujeros y argolla dorada juntos),
+   así sus piezas nunca se separan ni se desalinean.
+   top: 50% + transform: translateY(-50%) la centra exactamente en vertical.
+   -------------------------------------------------------------------------- */
+.hebilla {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 70px;                   /* tamaño en celular; crece en pantallas grandes */
+    line-height: 0;                /* quita el espacio extra debajo del SVG */
+    z-index: 11;
+    filter: drop-shadow(-3px 4px 4px rgba(30, 15, 5, 0.55));
+}
+
+.hebilla svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ESQUINA ROTA (abajo a la derecha)
+   clip-path recorta el cuadro con una línea en zigzag para que parezca papel
+   roto que deja ver el cuero.
+   -------------------------------------------------------------------------- */
+.esquina-rota {
+    position: fixed;
+    right: var(--grosor-marco);
+    bottom: var(--grosor-marco);
+    width: 80px;
+    height: 80px;
+    background-color: var(--cuero);
+    clip-path: polygon(100% 100%, 100% 35%, 92% 44%, 85% 40%, 80% 55%, 70% 52%, 66% 66%, 55% 68%, 52% 80%, 40% 84%, 34% 100%);
+    z-index: 9;
+}
+
+
+/* --------------------------------------------------------------------------
+   GRID PRINCIPAL (CELULAR)
+   grid-template-areas dibuja la página con nombres: cada fila entre
+   comillas es una fila del grid. En celular hay una sola columna.
+   -------------------------------------------------------------------------- */
+.container {
+    display: grid;
+    grid-template-areas:
+        "cabecera"
+        "sidebar"
+        "contenido"
+        "pie";
+    gap: 28px;
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* Cada elemento se manda a su área por nombre */
+.cabecera  { grid-area: cabecera; }
+.sidebar   { grid-area: sidebar; }
+.contenido { grid-area: contenido; }
+.pie       { grid-area: pie; }
+
+
+/* --------------------------------------------------------------------------
+   CABECERA
+   -------------------------------------------------------------------------- */
+.etiqueta {
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--tinta-roja);
+}
+
+h1 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(2.4rem, 9vw, 4.4rem);
+    line-height: 1.05;
+}
+
+.subtitulo {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.4rem, 5vw, 2.1rem);
+}
+
+
+/* --------------------------------------------------------------------------
+   SIDEBAR (ÍNDICE)
+   En celular los enlaces van en fila y saltan de renglón (flex-wrap).
+   -------------------------------------------------------------------------- */
+.sidebar {
+    padding: 16px 18px;
+    background-color: rgba(255, 248, 230, 0.55);
+    border: 2px dashed var(--tinta);
+    border-radius: 16px;
+}
+
+.sidebar-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.7rem;
+    color: var(--tinta-roja);
+}
+
+.sidebar ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.sidebar a {
+    display: inline-block;
+    padding: 4px 12px;
+    color: var(--tinta);
+    text-decoration: none;
+    border: 2px solid var(--tinta);
+    border-radius: 14px;
+    background-color: rgba(255, 248, 230, 0.6);
+}
+
+.sidebar a:hover,
+.sidebar a:focus-visible {
+    background-color: var(--tinta);
+    color: #fff8e6;
+}
+
+
+/* --------------------------------------------------------------------------
+   GRID DE TARJETAS (ANIDADO)
+   .contenido también es un grid. En celular: una columna.
+   -------------------------------------------------------------------------- */
+.contenido {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 26px;
+}
+
+/* Tarjetas, cronología y conclusión: papel envejecido del cuaderno */
+.alimento,
+.cronologia,
+.conclusion {
+    background-image: linear-gradient(180deg, #f8eed6, #e6c283, #b98a52);
+    border-radius: 20px;
+    box-shadow:
+        6px 8px 0 rgba(30, 20, 12, 0.28),
+        0 14px 22px rgba(30, 20, 12, 0.3);
+    scroll-margin-top: 20px;        /* deja aire al saltar desde el índice */
+}
+
+.alimento {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;               /* la foto respeta las esquinas redondas */
+}
+
+.alimento img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;           /* todas las fotos con la misma forma */
+    object-fit: cover;              /* recorta sin deformar */
+}
+
+.texto,
+.cronologia,
+.conclusion {
+    padding: 20px;
+}
+
+.numero {
+    font-family: "Caveat", cursive;
+    font-size: 1.35rem;
+    color: var(--tinta-roja);
+}
+
+h2 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(1.6rem, 5vw, 2.1rem);
+    line-height: 1.15;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    border-bottom: 3px double var(--tinta);
+}
+
+/* dt: el título de cada dato (Origen, Historia, Salto comercial) */
+dt {
+    font-family: "Caveat", cursive;
+    font-size: 1.45rem;
+    color: var(--tinta-roja);
+}
+
+dd {
+    margin-bottom: 10px;
+}
+
+.fechas {
+    padding-left: 20px;
+}
+
+blockquote {
+    margin-top: 12px;
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.5rem, 4.5vw, 2rem);
+    line-height: 1.15;
+    padding: 10px 16px;
+    border-left: 5px solid var(--tinta-roja);
+    background-color: rgba(255, 255, 255, 0.45);
+    border-radius: 0 12px 12px 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   CRONOLOGÍA (TABLA)
+   -------------------------------------------------------------------------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1.5px dashed rgba(30, 20, 12, 0.45);
+}
+
+thead th {
+    font-family: "Caveat", cursive;
+    font-size: 1.4rem;
+    color: var(--tinta-roja);
+    border-bottom: 2px solid var(--tinta);
+}
+
+tbody th {
+    font-family: "Caveat", cursive;
+    font-size: 1.35rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA (FOOTER)
+   -------------------------------------------------------------------------- */
+.pie {
+    margin-top: 16px;
+    font-size: 1rem;
+}
+
+.pie-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.7rem;
+    font-weight: normal;
+    color: var(--tinta-roja);
+    border: none;
+}
+
+.fuentes {
+    padding-left: 26px;
+    overflow-wrap: anywhere;
+}
+
+.fuentes a {
+    color: var(--tinta-roja);
+}
+
+
+/* ==========================================================================
+   TABLET (DESDE 700 PX)
+   Las tarjetas pasan a 2 columnas.
+   - .destacado (chocolate) usa span 2: ocupa las dos columnas.
+   - Cronología y conclusión usan líneas: de la 1 a la -1 (la última).
+   ========================================================================== */
+@media (min-width: 700px) {
+    :root {
+        --grosor-marco: 16px;
+    }
+
+    body {
+        padding: 48px 95px 50px 44px;
+    }
+
+    .hebilla {
+        width: 95px;
+    }
+
+    .esquina-rota {
+        width: 110px;
+        height: 110px;
+    }
+
+    .contenido {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .destacado {
+        grid-column: span 2;        /* ocupa 2 columnas desde donde cae */
+    }
+
+    .cronologia,
+    .conclusion {
+        grid-column: 1 / -1;        /* de la primera línea a la última */
+    }
+
+    /* El chocolate, al ser ancho, pone la foto a la izquierda y el texto
+       a la derecha con su propio grid de dos columnas */
+    .destacado {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+    }
+
+    .destacado img {
+        height: 100%;
+        aspect-ratio: auto;
+    }
+
+    .texto,
+    .cronologia,
+    .conclusion {
+        padding: 26px 30px;
+    }
+}
+
+
+/* ==========================================================================
+   ESCRITORIO (DESDE 1100 PX)
+   - Grid principal en dos columnas: la sidebar a la izquierda y el
+     contenido a la derecha. La cabecera y el pie cruzan las dos columnas
+     (su nombre se repite en la misma fila).
+   - Tarjetas en 3 columnas: chicle, pizza y sándwich en la primera fila;
+     helado y chocolate (span 2) en la segunda.
+   ========================================================================== */
+@media (min-width: 1100px) {
+    :root {
+        --grosor-marco: 20px;
+    }
+
+    body {
+        padding: 60px 120px 60px 60px;
+    }
+
+    .hebilla {
+        width: 120px;
+    }
+
+    .esquina-rota {
+        width: 130px;
+        height: 130px;
+    }
+
+    .container {
+        grid-template-columns: 200px 1fr;
+        grid-template-areas:
+            "cabecera cabecera"
+            "sidebar  contenido"
+            "pie      pie";
+        column-gap: 34px;
+    }
+
+    /* La sidebar se queda fija al bajar (sticky) y sus enlaces van en lista */
+    .sidebar {
+        position: sticky;
+        top: 30px;
+        align-self: start;          /* no se estira a la altura del contenido */
+    }
+
+    .sidebar ol {
+        flex-direction: column;
+    }
+
+    .contenido {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Las fuentes se reparten en dos columnas de texto */
+    .fuentes {
+        columns: 2;
+        column-gap: 40px;
+    }
+}
