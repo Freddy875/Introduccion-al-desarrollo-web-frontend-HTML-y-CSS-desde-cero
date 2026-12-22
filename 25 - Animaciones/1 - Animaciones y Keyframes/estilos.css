@@ -1,0 +1,617 @@
+/* ==========================================================================
+   PRÁCTICA: ANIMACIONES CON KEYFRAMES
+   Objetivo: animar la foto de cada pareja con su propio @keyframes.
+   - @keyframes define los pasos (0%, 50%, 100%...) de la animación
+   - animation: nombre duración ritmo repeticiones
+   - animation-play-state: paused detiene la animación al pasar el mouse
+   - prefers-reduced-motion: apaga las animaciones a quien las desactivó
+     en su sistema
+   Mobile-first, con el estilo del cuaderno de campo.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   VARIABLES DE COLOR Y TAMAÑO
+   Se guardan en :root para reutilizarlas con var(--nombre) en todo el archivo.
+   -------------------------------------------------------------------------- */
+:root {
+    --tinta: #1e140c;          /* negro café, como tinta vieja */
+    --tinta-roja: #8a2f17;     /* tinta roja para títulos pequeños */
+    --papel: #dcbc7c;          /* fondo de la hoja */
+    --papel-claro: #f1e2b6;    /* papel de las cajas */
+    --cuero: #3d2413;          /* marco de cuero */
+    --dorado: #d9a636;         /* hebilla */
+    --grosor-marco: 12px;      /* ancho del marco de cuero (celular) */
+}
+
+
+/* --------------------------------------------------------------------------
+   REINICIO BÁSICO
+   Quita márgenes del navegador y hace que el padding no agrande las cajas.
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --------------------------------------------------------------------------
+   HOJA ARRUGADA (fondo de toda la página)
+   El fondo combina varias capas separadas por comas:
+   - manchas redondas (radial-gradient) que simulan humedad y café
+   - una textura de arrugas hecha con un SVG dentro del CSS (filtro de ruido)
+   background-blend-mode: multiply mezcla las capas como tinta sobre papel.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Patrick Hand", cursive;
+    font-size: 1.1rem;               /* rem: relativo al tamaño de letra del navegador */
+    line-height: 1.55;
+    color: var(--tinta);
+    background-color: var(--papel);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(120, 70, 20, 0.22) 0 50px, transparent 100px),
+        radial-gradient(circle at 90% 55%, rgba(120, 70, 20, 0.18) 0 40px, transparent 90px),
+        radial-gradient(circle at 25% 85%, rgba(90, 50, 10, 0.16) 0 60px, transparent 120px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff1cc' surfaceScale='4'%3E%3CfeDistantLight azimuth='40' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 100% 1400px, 100% 1600px, 100% 1800px, 600px 600px;
+    background-blend-mode: multiply;
+
+    /* Espacio interior (versión celular): a la derecha más espacio por la hebilla */
+    padding: 32px 58px 40px 26px;
+}
+
+
+/* --------------------------------------------------------------------------
+   MARCO DE CUERO
+   position: fixed lo deja pegado a la ventana aunque hagas scroll.
+   inset: 0 equivale a top, right, bottom y left en 0 (ocupa toda la ventana).
+   pointer-events: none deja hacer clic "a través" del marco.
+   -------------------------------------------------------------------------- */
+.marco {
+    position: fixed;
+    inset: 0;
+    border: var(--grosor-marco) solid var(--cuero);
+    box-shadow: inset 0 0 50px 10px rgba(90, 45, 10, 0.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Costura punteada dibujada sobre el cuero con un pseudo-elemento */
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px dashed rgba(214, 165, 85, 0.75);
+    border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   HEBILLA (siempre visible a la mitad del borde derecho)
+   Es un solo dibujo SVG (correa, costura, agujeros y argolla dorada juntos),
+   así sus piezas nunca se separan ni se desalinean.
+   top: 50% + transform: translateY(-50%) la centra exactamente en vertical.
+   -------------------------------------------------------------------------- */
+.hebilla {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 70px;                   /* tamaño en celular; crece en pantallas grandes */
+    line-height: 0;                /* quita el espacio extra debajo del SVG */
+    z-index: 11;
+    filter: drop-shadow(-3px 4px 4px rgba(30, 15, 5, 0.55));
+}
+
+.hebilla svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ESQUINA ROTA (abajo a la derecha)
+   clip-path recorta el cuadro con una línea en zigzag para que parezca papel
+   roto que deja ver el cuero.
+   -------------------------------------------------------------------------- */
+.esquina-rota {
+    position: fixed;
+    right: var(--grosor-marco);
+    bottom: var(--grosor-marco);
+    width: 80px;
+    height: 80px;
+    background-color: var(--cuero);
+    clip-path: polygon(100% 100%, 100% 35%, 92% 44%, 85% 40%, 80% 55%, 70% 52%, 66% 66%, 55% 68%, 52% 80%, 40% 84%, 34% 100%);
+    z-index: 9;
+}
+
+
+/* --------------------------------------------------------------------------
+   CONTAINER
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   PORTADA
+   -------------------------------------------------------------------------- */
+.etiqueta {
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--tinta-roja);
+}
+
+h1 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(2.4rem, 9vw, 4.4rem);
+    line-height: 1.05;
+}
+
+.subtitulo {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.4rem, 5vw, 2.1rem);
+}
+
+
+/* --------------------------------------------------------------------------
+   ÍNDICE
+   -------------------------------------------------------------------------- */
+.indice {
+    margin: 28px 0;
+}
+
+.indice-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.7rem;
+    color: var(--tinta-roja);
+}
+
+.indice ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.indice a {
+    display: inline-block;
+    padding: 4px 12px;
+    color: var(--tinta);
+    text-decoration: none;
+    border: 2px solid var(--tinta);
+    border-radius: 14px;
+    background-color: rgba(255, 248, 230, 0.6);
+}
+
+.indice a:hover,
+.indice a:focus-visible {
+    background-color: var(--tinta);
+    color: #fff8e6;
+}
+
+
+/* --------------------------------------------------------------------------
+   TARJETAS DE LAS PAREJAS (CELULAR: FOTO ARRIBA, TEXTO ABAJO)
+   -------------------------------------------------------------------------- */
+.parejas {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+}
+
+.pareja,
+.capitulo {
+    padding: 22px 20px;
+    background-image: linear-gradient(180deg, #f8eed6, #e6c283, #b98a52);
+    border-radius: 20px;
+    box-shadow:
+        6px 8px 0 rgba(30, 20, 12, 0.28),
+        0 14px 22px rgba(30, 20, 12, 0.3);
+    scroll-margin-top: 20px;
+}
+
+.pareja {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* La foto como una fotografía pegada: borde claro y sombra */
+.foto {
+    position: relative;             /* para colocar el spinner encima */
+    align-self: center;
+    width: min(100%, 340px);
+    padding: 10px 10px 6px;
+    background-color: #fbf3dc;
+    box-shadow: 4px 6px 12px rgba(30, 20, 12, 0.4);
+}
+
+.foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.foto figcaption {
+    font-family: "Caveat", cursive;
+    font-size: 1.15rem;
+    text-align: center;
+}
+
+.numero {
+    font-family: "Caveat", cursive;
+    font-size: 1.35rem;
+    color: var(--tinta-roja);
+}
+
+h2 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(1.6rem, 5vw, 2.1rem);
+    line-height: 1.15;
+    padding-bottom: 6px;
+    border-bottom: 3px double var(--tinta);
+}
+
+.lema {
+    margin: 6px 0 10px;
+    font-family: "Caveat", cursive;
+    font-size: 1.35rem;
+}
+
+dt {
+    font-family: "Caveat", cursive;
+    font-size: 1.45rem;
+    color: var(--tinta-roja);
+}
+
+dd {
+    margin-bottom: 8px;
+}
+
+
+/* ==========================================================================
+   ANIMACIONES
+   Cada bloque tiene su @keyframes y la clase que lo usa.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   BOUNCE (CLEOPATRA Y MARCO ANTONIO)
+   La foto sube y cae como una pelota. En 0%, 20%, 50%, 80% y 100% está en
+   el piso; en 40% y 60% está arriba (el segundo salto es más bajo).
+   -------------------------------------------------------------------------- */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-26px);
+    }
+    60% {
+        transform: translateY(-12px);
+    }
+}
+
+.bounce {
+    animation: bounce 2.4s ease infinite;
+}
+
+
+/* --------------------------------------------------------------------------
+   SHAKE (MAXIMILIANO Y CARLOTA)
+   Tiembla de lado a lado en el primer 30% y luego se queda quieta, para
+   que sacuda "a ratos" y no todo el tiempo.
+   -------------------------------------------------------------------------- */
+@keyframes shake {
+    0%, 30%, 100% {
+        transform: translateX(0);
+    }
+    5%, 15%, 25% {
+        transform: translateX(-8px) rotate(-1deg);
+    }
+    10%, 20% {
+        transform: translateX(8px) rotate(1deg);
+    }
+}
+
+.shake {
+    animation: shake 3s ease-in-out infinite;
+}
+
+
+/* --------------------------------------------------------------------------
+   LOADING SPINNER (WILDE Y DOUGLAS)
+   Un aro con un solo lado de color: al girar 360° sin parar (linear)
+   parece el círculo de "cargando". Va en la esquina de la foto.
+   -------------------------------------------------------------------------- */
+@keyframes girar-spinner {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spinner {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 54px;
+    height: 54px;
+    border: 7px solid rgba(255, 248, 230, 0.5);    /* aro claro */
+    border-top-color: var(--tinta-roja);           /* el lado que se ve girar */
+    border-radius: 50%;
+    animation: girar-spinner 1s linear infinite;
+}
+
+
+/* --------------------------------------------------------------------------
+   SWING (MARIE Y PIERRE CURIE)
+   transform-origin: top center hace que gire desde arriba, como un cuadro
+   colgado de un clavo. ::before dibuja el clavo.
+   -------------------------------------------------------------------------- */
+@keyframes swing {
+    0%, 100% {
+        transform: rotate(4deg);
+    }
+    50% {
+        transform: rotate(-4deg);
+    }
+}
+
+.swing {
+    transform-origin: top center;
+    animation: swing 2.6s ease-in-out infinite;
+}
+
+.swing::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    background-color: var(--tinta);
+    border-radius: 50%;
+    transform: translateX(-50%);
+}
+
+
+/* --------------------------------------------------------------------------
+   FLIP (KAHLO Y RIVERA)
+   rotateY gira la foto sobre su eje vertical. perspective da profundidad
+   3D. Se voltea, vuelve y descansa.
+   -------------------------------------------------------------------------- */
+@keyframes flip {
+    0%, 60%, 100% {
+        transform: perspective(900px) rotateY(0deg);
+    }
+    30% {
+        transform: perspective(900px) rotateY(180deg);
+    }
+}
+
+.flip {
+    animation: flip 6s ease-in-out infinite;
+}
+
+
+/* --------------------------------------------------------------------------
+   ROTATE (DALÍ Y GALA)
+   Da una vuelta completa (360°) en el primer 25% y luego descansa,
+   como la aguja de un reloj surrealista.
+   -------------------------------------------------------------------------- */
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    25%, 100% {
+        transform: rotate(360deg);
+    }
+}
+
+.rotate {
+    animation: rotate 6s ease-in-out infinite;
+}
+
+
+/* --------------------------------------------------------------------------
+   PULSE (LENNON Y ONO)
+   Crece un poco y vuelve, como un latido. La sombra se ilumina en el
+   punto más grande.
+   -------------------------------------------------------------------------- */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 4px 6px 12px rgba(30, 20, 12, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 26px 6px rgba(255, 248, 230, 0.9);
+    }
+}
+
+.pulse {
+    animation: pulse 1.8s ease-in-out infinite;
+}
+
+
+/* --------------------------------------------------------------------------
+   PAUSA Y MOVIMIENTO REDUCIDO
+   - Al pasar el mouse, la foto (y el spinner) se detienen.
+   - Si el usuario pidió menos movimiento en su sistema, no se anima nada.
+   -------------------------------------------------------------------------- */
+.foto:hover,
+.foto:hover .spinner {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .foto,
+    .spinner {
+        animation: none;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   COMPARACIÓN Y CONCLUSIÓN
+   -------------------------------------------------------------------------- */
+.capitulo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 6px 5px;               /* en celular, poco espacio para que quepa */
+    font-size: 0.92rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1.5px dashed rgba(30, 20, 12, 0.45);
+}
+
+thead th {
+    font-family: "Caveat", cursive;
+    font-size: 1.4rem;
+    color: var(--tinta-roja);
+    border-bottom: 2px solid var(--tinta);
+}
+
+tbody th {
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+}
+
+blockquote {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.5rem, 4.5vw, 2rem);
+    line-height: 1.15;
+    padding: 10px 16px;
+    border-left: 5px solid var(--tinta-roja);
+    background-color: rgba(255, 255, 255, 0.45);
+    border-radius: 0 12px 12px 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.pie {
+    margin-top: 44px;
+    font-size: 1rem;
+}
+
+.pie-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.7rem;
+    font-weight: normal;
+    color: var(--tinta-roja);
+    border: none;
+}
+
+.fuentes {
+    padding-left: 26px;
+    overflow-wrap: anywhere;
+}
+
+.fuentes a {
+    color: var(--tinta-roja);
+}
+
+
+/* ==========================================================================
+   TABLET (DESDE 700 PX): FOTO A LA IZQUIERDA Y TEXTO A LA DERECHA
+   Cleopatra (.destacada) lleva la foto más grande para que se aprecie.
+   ========================================================================== */
+@media (min-width: 700px) {
+    :root {
+        --grosor-marco: 16px;
+    }
+
+    body {
+        padding: 48px 95px 50px 44px;
+    }
+
+    .hebilla {
+        width: 95px;
+    }
+
+    .esquina-rota {
+        width: 110px;
+        height: 110px;
+    }
+
+    .pareja {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 32px;
+        padding: 30px 34px;
+    }
+
+    .foto {
+        flex: 0 0 260px;
+        align-self: flex-start;     /* la foto arriba, junto al título */
+        margin-top: 12px;
+    }
+
+    .destacada .foto {
+        flex-basis: 380px;
+    }
+
+    .texto {
+        flex: 1;
+    }
+
+    .capitulo {
+        padding: 30px 34px;
+    }
+
+    th,
+    td {
+        padding: 8px 10px;
+        font-size: 1rem;
+    }
+}
+
+
+/* ==========================================================================
+   ESCRITORIO (DESDE 1100 PX)
+   ========================================================================== */
+@media (min-width: 1100px) {
+    :root {
+        --grosor-marco: 20px;
+    }
+
+    body {
+        padding: 60px 120px 60px 60px;
+    }
+
+    .hebilla {
+        width: 120px;
+    }
+
+    .esquina-rota {
+        width: 130px;
+        height: 130px;
+    }
+
+    .fuentes {
+        columns: 2;
+        column-gap: 40px;
+    }
+}
